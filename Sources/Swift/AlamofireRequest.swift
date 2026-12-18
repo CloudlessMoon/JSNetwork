@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import JSNetworkObjC
 
 @objc open class AlamofireRequest: JSNetworkRequest, @unchecked Sendable {
     

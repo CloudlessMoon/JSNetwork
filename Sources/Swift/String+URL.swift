@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import JSNetworkObjC
 
 public extension NetworkWrapper where Base == String {
     

@@ -7,26 +7,24 @@
 //
 
 #import "NetworkToastPlugin.h"
-#import <JSNetworkResponseProtocol.h>
-#import <JSNetworkRequestProtocol.h>
-#import <JSNetworkInterfaceProtocol.h>
-#import <QMUITips.h>
+#import <JSNetwork/JSNetworkResponseProtocol.h>
+#import <JSNetwork/JSNetworkRequestProtocol.h>
+#import <JSNetwork/JSNetworkInterfaceProtocol.h>
 
 @implementation NetworkToastPlugin
 
 - (void)requestWillStart:(id<JSNetworkInterfaceProtocol>)interface {
     dispatch_async(dispatch_get_main_queue(), ^{
-        [QMUITips showLoading:@"正在请求" inView:UIApplication.sharedApplication.delegate.window];
+        NSLog(@"正在请求");
     });
 }
 
 - (void)requestDidStop:(id<JSNetworkInterfaceProtocol>)interface {
      dispatch_async(dispatch_get_main_queue(), ^{
-           [QMUITips hideAllTips];
            if (!interface.response.error) {
-               [QMUITips showSucceed:@"请求成功！"];
+               NSLog(@"请求成功！");
            } else {
-               [QMUITips showError:interface.response.error.localizedDescription];
+               NSLog(@"%@", interface.response.error.localizedDescription);
            }
        });
 }

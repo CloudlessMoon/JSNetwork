@@ -8,7 +8,7 @@
 
 #import "CNodeAPI.h"
 #import "NetworkResponse.h"
-#import <JSNetworkConfig.h>
+#import <JSNetwork/JSNetworkConfig.h>
 
 @implementation CNodeAPI
 

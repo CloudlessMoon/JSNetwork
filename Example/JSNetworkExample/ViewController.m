@@ -7,11 +7,11 @@
 //
 
 #import "ViewController.h"
-#import <JSNetwork.h>
-#import <AFNetworking.h>
-#import "JSNetworkLoggerPlugin.h"
+#import <JSNetwork/JSNetwork.h>
+#import <AFNetworking/AFNetworking.h>
+#import <JSNetwork/JSNetworkLoggerPlugin.h>
 #import "NetworkResponse.h"
-#import "JSNetworkAFRequest.h"
+#import <JSNetwork/JSNetworkAFRequest.h>
 #import "CNodeAPI.h"
 #import "DownloadAPI.h"
 #import "UploadImageAPI.h"
