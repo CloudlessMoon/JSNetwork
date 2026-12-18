@@ -5,7 +5,7 @@
 //  Created by jiasong on 2021/1/6.
 //
 
-#import "JSNetworkRequest.h"
+#import <JSNetwork/JSNetworkRequest.h>
 
 NS_ASSUME_NONNULL_BEGIN
 

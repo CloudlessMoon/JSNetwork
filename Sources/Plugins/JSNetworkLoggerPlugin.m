@@ -7,7 +7,7 @@
 //
 
 #import "JSNetworkLoggerPlugin.h"
-#import "JSNetworkInterfaceProtocol.h"
+#import <JSNetwork/JSNetworkInterfaceProtocol.h>
 
 @implementation JSNetworkLoggerPlugin
 

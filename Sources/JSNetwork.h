@@ -28,7 +28,5 @@
 #import <JSNetwork/JSNetworkUtil.h>
 #import <JSNetwork/NSDictionary+JSURL.h>
 #import <JSNetwork/NSString+JSURL.h>
-#import <JSNetwork/JSNetworkLoggerPlugin.h>
-#import <JSNetwork/JSNetworkAFRequest.h>
 
 #endif /* JSNetwork_h */

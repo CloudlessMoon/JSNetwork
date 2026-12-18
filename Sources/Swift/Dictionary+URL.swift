@@ -6,7 +6,7 @@
 //
 
 import Foundation
-import JSNetworkObjC
+import JSNetworkCore
 
 public protocol DictionaryType {}
 extension Dictionary: DictionaryType {}

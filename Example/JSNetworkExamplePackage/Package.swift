@@ -13,8 +13,8 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../.."),
-        .package(url: "https://github.com/AFNetworking/AFNetworking", .upToNextMinor(from: "4.0.1")),
-        .package(url: "https://github.com/Alamofire/Alamofire", .upToNextMinor(from: "5.10.2")),
+        .package(url: "https://github.com/AFNetworking/AFNetworking", .upToNextMajor(from: "4.0.0")),
+        .package(url: "https://github.com/Alamofire/Alamofire", .upToNextMajor(from: "5.0.0")),
     ],
     targets: [
         .target(

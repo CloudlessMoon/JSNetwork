@@ -13,29 +13,94 @@ let package = Package(
             name: "JSNetwork",
             targets: ["JSNetwork"]
         ),
+        .library(
+            name: "JSNetworkCore",
+            targets: ["JSNetworkCore"]
+        ),
+        .library(
+            name: "JSNetworkExtensionForSwift",
+            targets: ["JSNetworkCore", "JSNetworkExtensionForSwift"]
+        ),
+        .library(
+            name: "JSNetworkRequestForAFNetworking",
+            targets: ["JSNetworkCore", "JSNetworkRequestForAFNetworking"]
+        ),
+        .library(
+            name: "JSNetworkRequestForAlamofire",
+            targets: ["JSNetworkCore", "JSNetworkRequestForAlamofire"]
+        ),
+        .library(
+            name: "JSNetworkPlugins",
+            targets: ["JSNetworkCore", "JSNetworkPlugins"]
+        ),
     ],
     dependencies: [
-        .package(url: "https://github.com/AFNetworking/AFNetworking", .upToNextMinor(from: "4.0.1")),
+        .package(url: "https://github.com/AFNetworking/AFNetworking", .upToNextMajor(from: "4.0.0")),
+        .package(url: "https://github.com/Alamofire/Alamofire", .upToNextMajor(from: "5.0.0")),
     ],
     targets: [
         .target(
-            name: "JSNetworkObjC",
-            dependencies: [
-                .product(name: "AFNetworking", package: "AFNetworking"),
-            ],
+            name: "JSNetworkCore",
+            dependencies: [],
             path: "Sources",
-            exclude: ["Swift"],
+            exclude: [
+                "Swift",
+                "Plugins",
+                "JSNetwork",
+                "Request/AFNetworking",
+                "Request/Alamofire"
+            ],
             cSettings: [
                 // 公开头都在 include/JSNetwork/ 下，消费方按 <JSNetwork/名> 引用；自己的 .m 仍按平铺名引头，靠这条搜索路径找到
                 .headerSearchPath("include/JSNetwork")
             ]
         ),
         .target(
-            name: "JSNetwork",
+            name: "JSNetworkExtensionForSwift",
             dependencies: [
-                .target(name: "JSNetworkObjC"),
+                .target(name: "JSNetworkCore"),
             ],
             path: "Sources/Swift"
+        ),
+        .target(
+            name: "JSNetworkPlugins",
+            dependencies: [
+                .target(name: "JSNetworkCore"),
+            ],
+            path: "Sources/Plugins",
+            cSettings: [
+                .headerSearchPath("include/JSNetworkPlugins")
+            ]
+        ),
+        .target(
+            name: "JSNetworkRequestForAFNetworking",
+            dependencies: [
+                .target(name: "JSNetworkCore"),
+                .product(name: "AFNetworking", package: "AFNetworking"),
+            ],
+            path: "Sources/Request/AFNetworking",
+            cSettings: [
+                .headerSearchPath("include/JSNetworkRequestForAFNetworking")
+            ]
+        ),
+        .target(
+            name: "JSNetworkRequestForAlamofire",
+            dependencies: [
+                .target(name: "JSNetworkCore"),
+                .product(name: "Alamofire", package: "Alamofire"),
+            ],
+            path: "Sources/Request/Alamofire"
+        ),
+        .target(
+            name: "JSNetwork",
+            dependencies: [
+                .target(name: "JSNetworkCore"),
+                .target(name: "JSNetworkExtensionForSwift"),
+                .target(name: "JSNetworkRequestForAFNetworking"),
+                .target(name: "JSNetworkRequestForAlamofire"),
+                .target(name: "JSNetworkPlugins")
+            ],
+            path: "Sources/JSNetwork"
         ),
     ],
     swiftLanguageModes: [.v5]

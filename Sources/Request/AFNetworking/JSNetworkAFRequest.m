@@ -6,9 +6,9 @@
 //
 
 #import "JSNetworkAFRequest.h"
-#import "JSNetworkRequestProtocol.h"
-#import "JSNetworkRequestConfigProtocol.h"
-#import "JSNetworkConfig.h"
+#import <JSNetwork/JSNetworkRequestProtocol.h>
+#import <JSNetwork/JSNetworkRequestConfigProtocol.h>
+#import <JSNetwork/JSNetworkConfig.h>
 #import "AFNetworking.h"
 
 @interface JSNetworkAFRequest () {
