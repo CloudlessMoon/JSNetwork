@@ -40,6 +40,17 @@ let package = Package(
     ],
     targets: [
         .target(
+            name: "JSNetwork",
+            dependencies: [
+                .target(name: "JSNetworkCore"),
+                .target(name: "JSNetworkExtensionForSwift"),
+                .target(name: "JSNetworkRequestForAFNetworking"),
+                .target(name: "JSNetworkRequestForAlamofire"),
+                .target(name: "JSNetworkPlugins")
+            ],
+            path: "Sources/JSNetwork"
+        ),
+        .target(
             name: "JSNetworkCore",
             dependencies: [],
             path: "Sources",
@@ -90,17 +101,6 @@ let package = Package(
                 .product(name: "Alamofire", package: "Alamofire"),
             ],
             path: "Sources/Request/Alamofire"
-        ),
-        .target(
-            name: "JSNetwork",
-            dependencies: [
-                .target(name: "JSNetworkCore"),
-                .target(name: "JSNetworkExtensionForSwift"),
-                .target(name: "JSNetworkRequestForAFNetworking"),
-                .target(name: "JSNetworkRequestForAlamofire"),
-                .target(name: "JSNetworkPlugins")
-            ],
-            path: "Sources/JSNetwork"
         ),
     ],
     swiftLanguageModes: [.v5]
