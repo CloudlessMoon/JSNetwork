@@ -9,7 +9,7 @@
 #import <JSNetwork/JSNetworkRequestProtocol.h>
 #import <JSNetwork/JSNetworkRequestConfigProtocol.h>
 #import <JSNetwork/JSNetworkConfig.h>
-#import "AFNetworking.h"
+#import <AFNetworking/AFNetworking.h>
 
 @interface JSNetworkAFRequest () {
     NSURLSessionTask *_requestTask;
