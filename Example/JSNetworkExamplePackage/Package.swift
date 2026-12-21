@@ -13,7 +13,7 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../.."),
-        .package(url: "https://github.com/AFNetworking/AFNetworking", .upToNextMajor(from: "4.0.1")),
+        .package(url: "https://github.com/CloudlessMoon/AFNetworking", .upToNextMinor(from: "4.0.1")),
         .package(url: "https://github.com/Alamofire/Alamofire", .upToNextMajor(from: "5.12.2")),
     ],
     targets: [
