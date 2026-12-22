@@ -14,52 +14,28 @@ let package = Package(
             targets: ["JSNetwork"]
         ),
         .library(
-            name: "JSNetworkCore",
-            targets: ["JSNetworkCore"]
-        ),
-        .library(
-            name: "JSNetworkExtensionForSwift",
-            targets: ["JSNetworkCore", "JSNetworkExtensionForSwift"]
-        ),
-        .library(
             name: "JSNetworkRequestForAFNetworking",
-            targets: ["JSNetworkCore", "JSNetworkRequestForAFNetworking"]
-        ),
-        .library(
-            name: "JSNetworkRequestForAlamofire",
-            targets: ["JSNetworkCore", "JSNetworkRequestForAlamofire"]
-        ),
-        .library(
-            name: "JSNetworkPlugins",
-            targets: ["JSNetworkCore", "JSNetworkPlugins"]
+            targets: ["JSNetworkObjC", "JSNetworkRequestForAFNetworking"]
         ),
     ],
     dependencies: [
         .package(url: "https://github.com/CloudlessMoon/AFNetworking", .upToNextMinor(from: "4.0.1")),
-        .package(url: "https://github.com/Alamofire/Alamofire", .upToNextMajor(from: "5.12.2")),
     ],
     targets: [
         .target(
             name: "JSNetwork",
             dependencies: [
-                .target(name: "JSNetworkCore"),
-                .target(name: "JSNetworkExtensionForSwift"),
-                .target(name: "JSNetworkRequestForAFNetworking"),
-                .target(name: "JSNetworkRequestForAlamofire"),
-                .target(name: "JSNetworkPlugins")
+                .target(name: "JSNetworkObjC")
             ],
-            path: "Sources/JSNetwork"
+            path: "Sources/Swift"
         ),
         .target(
-            name: "JSNetworkCore",
+            name: "JSNetworkObjC",
             dependencies: [],
             path: "Sources",
             exclude: [
                 "Swift",
-                "Plugins",
-                "JSNetwork",
-                "Request/AFNetworking",
-                "Request/Alamofire"
+                "Request/AFNetworking"
             ],
             cSettings: [
                 // 公开头都在 include/JSNetwork/ 下，消费方按 <JSNetwork/名> 引用；自己的 .m 仍按平铺名引头，靠这条搜索路径找到
@@ -67,41 +43,16 @@ let package = Package(
             ]
         ),
         .target(
-            name: "JSNetworkExtensionForSwift",
-            dependencies: [
-                .target(name: "JSNetworkCore"),
-            ],
-            path: "Sources/Swift"
-        ),
-        .target(
-            name: "JSNetworkPlugins",
-            dependencies: [
-                .target(name: "JSNetworkCore"),
-            ],
-            path: "Sources/Plugins",
-            cSettings: [
-                .headerSearchPath("include/JSNetworkPlugins")
-            ]
-        ),
-        .target(
             name: "JSNetworkRequestForAFNetworking",
             dependencies: [
-                .target(name: "JSNetworkCore"),
+                .target(name: "JSNetworkObjC"),
                 .product(name: "AFNetworking", package: "AFNetworking"),
             ],
             path: "Sources/Request/AFNetworking",
             cSettings: [
                 .headerSearchPath("include/JSNetworkRequestForAFNetworking")
             ]
-        ),
-        .target(
-            name: "JSNetworkRequestForAlamofire",
-            dependencies: [
-                .target(name: "JSNetworkCore"),
-                .product(name: "Alamofire", package: "Alamofire"),
-            ],
-            path: "Sources/Request/Alamofire"
-        ),
+        )
     ],
     swiftLanguageModes: [.v5]
 )

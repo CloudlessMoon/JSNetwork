@@ -9,7 +9,6 @@
 #import "ViewController.h"
 #import <JSNetwork/JSNetwork.h>
 #import <AFNetworking/AFNetworking.h>
-#import <JSNetwork/JSNetworkLoggerPlugin.h>
 #import "NetworkResponse.h"
 #import <JSNetwork/JSNetworkAFRequest.h>
 #import "CNodeAPI.h"
@@ -41,7 +40,6 @@
         [JSNetworkConfig.sharedConfig addURLParameters:@{@"app": @"1.0.0", @"token": @"token"}];
         [JSNetworkConfig.sharedConfig addURLParameters:@{@"other": @"other"}];
         [JSNetworkConfig.sharedConfig addHTTPHeaderFields:@{@"userName": @"123"}];
-        [JSNetworkConfig.sharedConfig addPlugin:JSNetworkLoggerPlugin.new];
     });
 }
 

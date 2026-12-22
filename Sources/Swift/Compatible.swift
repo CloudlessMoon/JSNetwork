@@ -6,6 +6,7 @@
 //
 
 import Foundation
+@_exported import JSNetworkObjC
 
 public struct NetworkWrapper<Base> {
     
