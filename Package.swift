@@ -15,7 +15,7 @@ let package = Package(
         ),
         .library(
             name: "JSNetworkRequestForAFNetworking",
-            targets: ["JSNetworkObjC", "JSNetworkRequestForAFNetworking"]
+            targets: ["JSNetworkRequestForAFNetworking"]
         ),
     ],
     dependencies: [
